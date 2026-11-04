@@ -35,12 +35,12 @@ export const USER: User = {
 - I enjoy working at the intersection of engineering, product, and AI — taking ideas from a blank canvas to reliable, scalable software with an obsessive focus on quality and user experience.
 - Builder of products including [ResumeModify](https://resumemodify.com), a cost-segregation platform for [AI Cost Depreciation](https://aicostdepreciation.com), plus WordPress plugins, Shopify apps, SaaS products, and multiple web applications built to solve real-world business problems.
 `,
-  avatar: "/images/zz-avatar.webp",
+  avatar: "/images/zuhad-avatar.webp",
   avatarVariants: {
-    lightOff: "/images/zz-avatar-light-off.webp",
-    lightOn: "/images/zz-avatar-light-on.webp",
-    darkOff: "/images/zz-avatar-dark-off.webp",
-    darkOn: "/images/zz-avatar-dark-on.webp",
+    lightOff: "/images/zuhad-avatar-off.webp",
+    lightOn: "/images/zuhad-avatar-on.webp",
+    darkOff: "/images/zuhad-avatar-off.webp",
+    darkOn: "/images/zuhad-avatar-on.webp",
   },
   ogImage:
     "https://assets.chanhdai.com/images/screenshot-og-image-dark.png?t=1778602757",

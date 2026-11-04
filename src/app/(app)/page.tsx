@@ -54,7 +54,7 @@ export default function HomePage() {
           <SponsorsCarousel />
           <Separator />
 
-          <Testimonials />
+          <TechStack />
           <Separator />
 
           <Components />
@@ -66,7 +66,7 @@ export default function HomePage() {
           <Blog />
           <Separator />
 
-          <TechStack />
+          <Testimonials />
           <Separator />
 
           <Experiences />
