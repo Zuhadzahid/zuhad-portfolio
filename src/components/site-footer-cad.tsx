@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils"
 import { Separator } from "@/components/base/ui/separator"
 import { DmcaIcon } from "@/components/icons"
 import { SiteFooterInteractiveLogotype } from "@/components/site-footer-brand"
+import { ZzMark } from "@/components/zz-mark"
 import { SOCIAL_ICONS } from "@/features/portfolio/components/social-link-icons"
 import { SOCIAL, SOCIAL_LINKS } from "@/features/portfolio/data/social-links"
 
@@ -44,15 +45,18 @@ export function SiteFooterCad() {
         </div>
 
         <div className="relative">
-          <div className="screen-line-bottom flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-4 py-3 font-mono text-sm">
-            <a
-              className="font-medium link-underline"
-              href={SITE_URL}
-              target="_blank"
-              rel="noopener"
-            >
-              {SITE_TITLE}
-            </a>
+          <div className="screen-line-bottom flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-4 py-3 font-mono text-sm">
+            <span className="flex items-center gap-2">
+              <ZzMark className="size-7 shrink-0" />
+              <a
+                className="font-medium link-underline"
+                href={SITE_URL}
+                target="_blank"
+                rel="noopener"
+              >
+                {SITE_TITLE}
+              </a>
+            </span>
             <span className="font-sans text-muted-foreground">
               {SITE_SUBTITLE}
             </span>
