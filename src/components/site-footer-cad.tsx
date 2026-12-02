@@ -1,11 +1,14 @@
+import React from "react"
+
 import { LICENSE, SOURCE_CODE_GITHUB_URL } from "@/config/site"
 import type { BuildInfo } from "@/lib/build-info"
 import { getBuildInfo, getStack } from "@/lib/build-info"
 import { cn } from "@/lib/utils"
 import { Separator } from "@/components/base/ui/separator"
-import { DmcaIcon, GitHubIcon, LinkedInIcon, XIcon } from "@/components/icons"
+import { DmcaIcon } from "@/components/icons"
 import { SiteFooterInteractiveLogotype } from "@/components/site-footer-brand"
-import { SOCIAL } from "@/features/portfolio/data/social-links"
+import { SOCIAL_ICONS } from "@/features/portfolio/components/social-link-icons"
+import { SOCIAL, SOCIAL_LINKS } from "@/features/portfolio/data/social-links"
 
 // Imported here rather than through `@/config/site`, which client components
 // pull in, to keep the manifest out of client bundles.
@@ -13,36 +16,22 @@ import packageJson from "../../package.json"
 // Precomputed by `pnpm registry:build`, so the count costs no registry import.
 import registryStats from "../../registry-stats.json"
 
-const INSPIRED_BY = [
-  "Tailwind CSS",
-  "shadcn/ui",
-  "Vercel",
-  "Evil Charts",
-  "Devouring Details",
-  "Skiper UI",
-  "Making Software",
-]
-
 const OPENPANEL_URL =
   "https://openpanel.dev?utm_source=zuhad.zahid&utm_medium=referral&utm_campaign=footer"
 
 // Not derived from `SITE_INFO.url`: that follows `NEXT_PUBLIC_APP_URL` and
-// would read `ncdai.localhost` in dev.
-const SITE_TITLE = "chanhdai.com"
+// would read the dev hostname in dev.
+const SITE_TITLE = "zuhadzahid.com"
+
+const SITE_URL = "https://zuhadzahid.com"
 
 const SITE_SUBTITLE = packageJson.description
 
-// Must stay identical to the holder named in LICENSE: the MIT grant hangs on
-// this notice, so the two disagreeing would undercut it.
-const COPYRIGHT_HOLDER = "Chánh Đại"
-
-const TRADEMARK_POLICY_URL = `${SOURCE_CODE_GITHUB_URL}/blob/main/TRADEMARK.md`
+const COPYRIGHT_HOLDER = "Zuhad Zahid"
 
 /** Footer laid out as the title block of a technical drawing. */
 export function SiteFooterCad() {
   const xLink = SOCIAL.x
-  const githubLink = SOCIAL.github
-  const linkedinLink = SOCIAL.linkedin
 
   const build = getBuildInfo()
   const stack = getStack()
@@ -56,7 +45,14 @@ export function SiteFooterCad() {
 
         <div className="relative">
           <div className="screen-line-bottom flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-4 py-3 font-mono text-sm">
-            <span className="font-medium">{SITE_TITLE}</span>
+            <a
+              className="font-medium link-underline"
+              href={SITE_URL}
+              target="_blank"
+              rel="noopener"
+            >
+              {SITE_TITLE}
+            </a>
             <span className="font-sans text-muted-foreground">
               {SITE_SUBTITLE}
             </span>
@@ -133,28 +129,6 @@ export function SiteFooterCad() {
                 ))}
               </ul>
             </Field>
-
-            <Field className="col-span-2 md:col-span-4" label="Inspired by">
-              {/*
-                Cancelling the cell padding and repeating the parent's column
-                count and gap lands these columns on the same grid lines as the
-                cells above, rather than dividing the padded width.
-              */}
-              <ol className="-mx-4 grid grid-cols-2 gap-x-px gap-y-0.5 font-sans md:grid-cols-4">
-                {INSPIRED_BY.map((name, index) => (
-                  <li className="flex gap-2 px-4" key={name}>
-                    {/* Hidden: the list element already conveys the position. */}
-                    <span
-                      className="font-mono text-muted-foreground/80"
-                      aria-hidden
-                    >
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    {name}
-                  </li>
-                ))}
-              </ol>
-            </Field>
           </dl>
         </div>
 
@@ -165,62 +139,27 @@ export function SiteFooterCad() {
             <span>
               © {build.date.slice(0, 4)} {COPYRIGHT_HOLDER}.
             </span>
-
-            <a
-              className="link-underline"
-              href={TRADEMARK_POLICY_URL}
-              target="_blank"
-              rel="noopener"
-            >
-              Trademark
-            </a>
           </div>
 
-          <div className="flex items-center gap-3">
-            <a
-              className="flex items-center transition-[color] hover:text-foreground"
-              href={xLink.href}
-              target="_blank"
-              rel="noopener"
-              aria-label="X Profile"
-            >
-              <XIcon className="size-4" />
-            </a>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            {SOCIAL_LINKS.map((link) => (
+              <React.Fragment key={link.name}>
+                <a
+                  className="flex items-center transition-[color] hover:text-foreground [&_svg]:size-4"
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener"
+                  aria-label={`${link.title} Profile`}
+                >
+                  {SOCIAL_ICONS[link.name]}
+                </a>
 
-            <Separator
-              orientation="vertical"
-              className="data-vertical:h-4 data-vertical:self-center"
-            />
-
-            <a
-              className="flex items-center transition-[color] hover:text-foreground"
-              href={githubLink.href}
-              target="_blank"
-              rel="noopener"
-              aria-label="GitHub Profile"
-            >
-              <GitHubIcon className="size-4" />
-            </a>
-
-            <Separator
-              orientation="vertical"
-              className="data-vertical:h-4 data-vertical:self-center"
-            />
-
-            <a
-              className="flex items-center transition-[color] hover:text-foreground"
-              href={linkedinLink.href}
-              target="_blank"
-              rel="noopener"
-              aria-label="LinkedIn Profile"
-            >
-              <LinkedInIcon className="size-4" />
-            </a>
-
-            <Separator
-              orientation="vertical"
-              className="data-vertical:h-4 data-vertical:self-center"
-            />
+                <Separator
+                  orientation="vertical"
+                  className="data-vertical:h-4 data-vertical:self-center"
+                />
+              </React.Fragment>
+            ))}
 
             <a
               className="flex items-center transition-[color] hover:text-foreground"

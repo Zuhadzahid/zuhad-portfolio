@@ -5,7 +5,7 @@ import {
   GitHubIcon,
   LinkedInIcon,
   MediumIcon,
-  ThreadsIcon,
+  SubstackIcon,
   XIcon,
   YouTubeIcon,
 } from "@/components/icons"
@@ -19,11 +19,11 @@ import type { SocialName } from "@/features/portfolio/data/social-links"
 export const SOCIAL_ICONS: Record<SocialName, React.JSX.Element> = {
   github: <GitHubIcon />,
   x: <XIcon />,
-  threads: <ThreadsIcon />,
   bluesky: <BlueskyIcon />,
   youtube: <YouTubeIcon />,
   discord: <DiscordIcon />,
   linkedin: <LinkedInIcon />,
   dailydotdev: <DailyDotDevIcon />,
   medium: <MediumIcon />,
+  substack: <SubstackIcon />,
 }

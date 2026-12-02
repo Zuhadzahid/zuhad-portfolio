@@ -20,12 +20,6 @@ export const SOCIAL = {
     href: "https://x.com/zuhadzahid1",
     sameAs: true,
   },
-  threads: {
-    title: "Threads",
-    handle: "@zuhadzahid1",
-    href: "https://www.threads.com/@zuhadzahid1",
-    sameAs: true,
-  },
   bluesky: {
     title: "Bluesky",
     handle: "@zuhadzahid1.bsky.social",
@@ -59,6 +53,12 @@ export const SOCIAL = {
     title: "Medium",
     handle: "@zuhadzahid1",
     href: "https://medium.com/@zuhadzahid1",
+    sameAs: true,
+  },
+  substack: {
+    title: "Substack",
+    handle: "@zuhadzahid1",
+    href: "https://substack.com/@zuhadzahid1",
     sameAs: true,
   },
 } satisfies Record<string, SocialProfile>

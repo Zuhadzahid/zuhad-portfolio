@@ -24,10 +24,6 @@ export const META_THEME_COLORS = {
 
 export const MAIN_NAV: NavItem<Route>[] = [
   {
-    title: "Components",
-    href: "/components",
-  },
-  {
     title: "Blocks",
     href: "/blocks",
   },
@@ -38,10 +34,6 @@ export const MAIN_NAV: NavItem<Route>[] = [
   {
     title: "Blog",
     href: "/blog",
-  },
-  {
-    title: "Sponsors",
-    href: "/sponsors",
   },
 ]
 
@@ -58,8 +50,6 @@ export const GITHUB_USERNAME = SOCIAL.github.handle
 export const SOURCE_CODE_GITHUB_REPO = "Zuhadzahid/zuhad-portfolio"
 export const SOURCE_CODE_GITHUB_URL =
   "https://github.com/Zuhadzahid/zuhad-portfolio"
-
-export const SPONSORSHIP_URL = "https://github.com/sponsors/ncdai"
 
 export const UTM_PARAMS = {
   utm_source: "zuhad.zahid",
