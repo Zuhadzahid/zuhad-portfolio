@@ -16,8 +16,8 @@ export const USER: User = {
   ],
   address: "Karachi City, Sindh, Pakistan",
   phoneNumberB64: "KzkyMzEzMzA4NzgxNw==", // E.164 format, base64 encoded (https://t.io.vn/base64-string-converter)
-  emailB64: "enVoYWRAemFoaWQuY29t", // base64 encoded
-  website: "https://zuhad.zahid",
+  emailB64: "bWVAenVoYWR6YWhpZC5jb20=", // base64 encoded
+  website: "https://zuhadzahid.com",
   jobTitle: "Software Engineer",
   jobs: [
     {
@@ -26,7 +26,7 @@ export const USER: User = {
       website: "",
     },
     {
-      title: "Founder | Builder",
+      title: "Full-Stack Developer | Founder",
       company: "",
       website: "",
     },

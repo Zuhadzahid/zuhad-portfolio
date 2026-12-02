@@ -55,9 +55,6 @@ export default function HomePage() {
           <ProjectsShowcase />
           <Separator />
 
-          <Blog />
-          <Separator />
-
           <Experiences />
           <Separator />
 
@@ -74,6 +71,9 @@ export default function HomePage() {
           <Separator />
 
           <Bookmarks />
+          <Separator />
+
+          <Blog />
           <Separator />
 
           <Suspense fallback={<InsightsSkeleton />}>
