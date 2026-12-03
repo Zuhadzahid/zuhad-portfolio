@@ -26,7 +26,7 @@ export const USER: User = {
       website: "",
     },
     {
-      title: "Full-Stack Developer | Founder",
+      title: "Full-Stack Developer | AI Engineer",
       company: "",
       website: "",
     },

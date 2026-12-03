@@ -28,8 +28,14 @@ export const SOCIAL = {
   },
   youtube: {
     title: "YouTube",
-    handle: "@zuhadzahid",
-    href: "https://www.youtube.com/@zuhadzahid",
+    handle: "@zuhadzahid1",
+    href: "https://www.youtube.com/@zuhadzahid1",
+    sameAs: true,
+  },
+  reddit: {
+    title: "Reddit",
+    handle: "u/Melodic_Major4486",
+    href: "https://www.reddit.com/user/Melodic_Major4486/",
     sameAs: true,
   },
   discord: {
